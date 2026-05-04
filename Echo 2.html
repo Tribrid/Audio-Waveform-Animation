@@ -8,18 +8,34 @@
   const ctx = canvas.getContext('2d');
   let cx = 200, cy = 200, t = 0;
 
-  const gold = '#F9BB1B';
-  const green = '#254736';
+  // const gold = '#F9BB1B';
+  // const green = '#254736';
+  const red = '#CC3366';
+  const blue = '#3366CC';
+  const purple = '#9933CC';
   const goldBright = '#FFD45E';
   const greenBright = '#3a7a56';
+  const redBright = '#FF6699';
+  const blueBright = '#6699CC';
+  const purpleBright = '#CC66FF';
 
   const ribbons = [
-    {freq:5, amp:28, speed:0.38, base:118, phase:0,    color:gold,       glow:goldBright,  width:1.8},
-    {freq:7, amp:22, speed:0.52, base:122, phase:1.26, color:green,      glow:greenBright, width:1.6},
-    {freq:6, amp:32, speed:0.44, base:116, phase:2.51, color:gold,       glow:goldBright,  width:2.0},
-    {freq:8, amp:20, speed:0.60, base:120, phase:3.77, color:green,      glow:greenBright, width:1.6},
-    {freq:5, amp:26, speed:0.42, base:119, phase:5.03, color:goldBright, glow:gold,        width:1.4},
-    {freq:9, amp:18, speed:0.55, base:121, phase:0.63, color:greenBright,glow:green,       width:1.4},
+    // {freq:5, amp:28, speed:0.38, base:118, phase:0,    color:gold,       glow:goldBright,  width:1.8},
+    // {freq:7, amp:22, speed:0.52, base:122, phase:1.26, color:green,      glow:greenBright, width:1.6},
+    {freq:4, amp:24, speed:0.35, base:117, phase:4.29, color:red,        glow:redBright,   width:1.6},
+    {freq:8, amp:18, speed:0.45, base:120, phase:2.51, color:blue,       glow:blueBright,  width:1.4},
+    {freq:6, amp:26, speed:0.40, base:119, phase:5.03, color:purple,     glow:purpleBright,width:1.4},
+    // {freq:6, amp:32, speed:0.44, base:116, phase:2.51, color:gold,       glow:goldBright,  width:2.0},
+    // {freq:8, amp:20, speed:0.60, base:120, phase:3.77, color:green,      glow:greenBright, width:1.6},
+    {freq:5, amp:28, speed:0.36, base:118, phase:4.29, color:red,        glow:redBright,   width:1.6},
+    {freq:7, amp:18, speed:0.50, base:121, phase:0.63, color:blue,       glow:blueBright,  width:1.4},
+    {freq:4, amp:24, speed:0.32, base:117, phase:5.03, color:purple,     glow:purpleBright,width:1.4},
+    // {freq:5, amp:26, speed:0.42, base:119, phase:5.03, color:goldBright, glow:gold,        width:1.4},
+    // {freq:9, amp:18, speed:0.55, base:121, phase:0.63, color:greenBright,glow:green,       width:1.4},
+    {freq:4, amp:26, speed:0.38, base:118, phase:4.29, color:redBright,    glow:red,         width:1.4},
+    {freq:7, amp:22, speed:0.48, base:120, phase:2.51, color:blueBright,   glow:blue,        width:1.2},
+    {freq:6, amp:24, speed:0.40, base:117, phase:5.03, color:purpleBright,glow:purple,      width:1.2}
+    
   ];
 
   function audioNoise(angle, t, phase, freq){
