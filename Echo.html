@@ -1,0 +1,48 @@
+<div style="display:flex;justify-content:center;align-items:center;padding:20px 0;min-height:400px;">
+<canvas id="audioWave" width="400" height="400" style="width:400px;height:400px;max-width:100%;display:block;"></canvas>
+</div>
+<script type="text/javascript">
+(function(){
+  var canvas = document.getElementById('audioWave');
+  if(!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var cx = 200, cy = 200, t = 0;
+  var ribbons = [
+    {freq:5,amp:36,speed:0.50,phase:0.0, color:'#F9BB1B', base:118,spread:60,layers:60,c0:'255,80,180', c1:'220,60,255', c2:'100,60,200'},
+    {freq:6,amp:30,speed:0.38,phase:1.2, color:'#254736', base:122,spread:55,layers:55,c0:'80,160,255', c1:'60,220,255', c2:'40,80,200'},
+    {freq:4,amp:42,speed:0.62,phase:2.5, color:'#F9BB1B', base:115,spread:62,layers:60,c0:'255,140,40', c1:'255,200,60', c2:'200,80,20'},
+    {freq:7,amp:26,speed:0.44,phase:3.7, color:'#254736', base:120,spread:52,layers:52,c0:'180,40,255', c1:'255,80,220', c2:'80,20,180'},
+    {freq:5,amp:38,speed:0.58,phase:4.9, color:'#F9BB1B', base:116,spread:58,layers:58,c0:'40,200,255', c1:'80,255,220', c2:'20,120,200'},
+    {freq:8,amp:24,speed:0.48,phase:6.1, color:'#254736', base:119,spread:50,layers:50,c0:'255,100,60', c1:'255,180,40', c2:'180,40,20'},
+    {freq:6,amp:34,speed:0.33,phase:1.5, color:'#F9BB1B', base:117,spread:56,layers:54,c0:'200,60,255', c1:'255,100,200',c2:'120,20,200'},
+    {freq:4,amp:40,speed:0.66,phase:3.1, color:'#254736', base:121,spread:60,layers:58,c0:'60,220,200', c1:'40,180,255', c2:'20,100,160'},
+  ];
+  function drawRibbon(rb, t) {
+    var steps = 720;
+    ctx.beginPath();
+    for(var i=0; i<=steps; i++){
+      var angle = (i/steps)*Math.PI*2;
+      var pulse = Math.sin(angle*rb.freq + t*rb.speed)*rb.amp
+                + Math.sin(angle*rb.freq*1.6 + t*rb.speed*0.7)*rb.amp*0.4
+                + Math.sin(angle*rb.freq*2.3 + t*rb.speed*1.3)*rb.amp*0.2;
+      var r = rb.base + pulse;
+      var x = cx + Math.cos(angle)*r;
+      var y = cy + Math.sin(angle)*r;
+      i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = rb.color;
+    ctx.lineWidth = rb.width;
+    ctx.globalAlpha = rb.alpha;
+    ctx.stroke();
+  }
+  function draw(){
+    ctx.clearRect(0,0,400,400);
+    ctx.globalAlpha = 1;
+    ribbons.forEach(function(rb){ drawRibbon(rb, t); });
+    t += 0.022;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
